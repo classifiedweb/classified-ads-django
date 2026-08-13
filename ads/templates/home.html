@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Local Business Classifieds</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* Top Navigation */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Hero Banner Section */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+
+        /* Search Box Component */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-form {
+            display: flex;
+            background: white;
+            padding: 6px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 50px 0 0 50px;
+            color: var(--text-dark);
+        }
+
+        .search-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Responsive Grid & Content */
+        .main-content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Card Component */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            line-height: 1.3;
+        }
+
+        .card-title:hover {
+            color: var(--primary);
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .keyword-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .no-results {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 16px;
+            }
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            .search-form {
+                flex-direction: column;
+                background: transparent;
+                box-shadow: none;
+                gap: 8px;
+            }
+            .search-input {
+                border-radius: 10px;
+                padding: 14px;
+            }
+            .search-btn {
+                border-radius: 10px;
+                padding: 14px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="/" class="logo">MyWeb Classifieds</a>
+    </header>
+
+    <!-- Search Hero Section -->
+    <div class="hero">
+        <h1>Discover Top Companies & Services</h1>
+        <p>Search verified business details, contacts, and locations.</p>
+        
+        <div class="search-container">
+            <form method="GET" action="/" class="search-form">
+                <input type="text" name="q" value="{{ query }}" class="search-input" placeholder="Search by name, service, or keyword...">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Company Grid Section -->
+    <div class="main-content">
+        <h2 class="section-title">
+            {% if query %} Search Results for "{{ query }}" {% else %} Featured Companies {% endif %}
+        </h2>
+
+        <div class="grid">
+            {% for ad in ads %}
+                <div class="card">
+                    <div>
+                        <!-- Header containing Logo and Company Name -->
+                        <div class="card-header">
+                            {% if ad.logo %}
+                                <img src="{{ ad.logo.url }}" alt="{{ ad.name }} Logo" class="card-logo">
+                            {% endif %}
+                            <a href="/{{ ad.slug }}/" class="card-title">{{ ad.name }}</a>
+                        </div>
+                        <p class="card-desc">{{ ad.description|truncatewords:20 }}</p>
+                    </div>
+
+                    <!-- Footer with keyword tag and view link -->
+                    <div class="card-meta">
+                        <span class="keyword-badge">{{ ad.keywords|truncatechars:18 }}</span>
+                        <a href="/{{ ad.slug }}/" style="color: var(--primary); text-decoration: none; font-weight: 600;">View Profile →</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="no-results" style="grid-column: 1 / -1;">
+                    <h3>No companies found</h3>
+                    <p>Try searching with different keywords or clear your search to browse all listings.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

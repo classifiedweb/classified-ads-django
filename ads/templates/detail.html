@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ company.name }} - Business Profile</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #16a34a;
+            --success-hover: #15803d;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+
+        /* Mobile Responsive Adjustment */
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                margin: 20px auto;
+            }
+        }
+
+        /* Left Main Content Card */
+        .main-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Featured Main Photo Banner */
+        .banner-photo {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .banner-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Title & Logo Header Box */
+        .title-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .company-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .company-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .tags-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tag-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .section-heading {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 24px 0 12px 0;
+            color: var(--text-dark);
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        /* Google Maps Box */
+        .map-container {
+            margin-top: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            height: 350px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Right Sidebar Contact Card */
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 16px;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-call {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-call:hover {
+            background-color: var(--success-hover);
+        }
+
+        .btn-email {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-email:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">MyWeb Classifieds</a>
+        <a href="/" class="back-btn">← Back to Search</a>
+    </header>
+
+    <div class="container">
+        <div class="profile-grid">
+            
+            <!-- Left Column: Company Details, Photos & Map -->
+            <div class="main-card">
+
+                <!-- 1. Display Main Photo if uploaded -->
+                {% if company.photo %}
+                    <div class="banner-photo">
+                        <img src="{{ company.photo.url }}" alt="{{ company.name }} Cover Photo">
+                    </div>
+                {% endif %}
+
+                <!-- 2. Display Logo & Company Name -->
+                <div class="title-header">
+                    {% if company.logo %}
+                        <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo" class="company-logo">
+                    {% endif %}
+                    <h1 class="company-title">{{ company.name }}</h1>
+                </div>
+                
+                <!-- 3. Dynamic Keyword Hashtags -->
+                <div class="tags-container">
+                    {% for keyword in company.keywords.split %}
+                        <span class="tag-badge">#{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+
+                <!-- 4. Description -->
+                <h2 class="section-heading">About the Company</h2>
+                <p class="description">{{ company.description }}</p>
+
+                <!-- 5. Location Map -->
+                {% if company.map_location %}
+                    <h2 class="section-heading">Location Map</h2>
+                    <div class="map-container">
+                        <iframe src="{{ company.map_location }}" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Column: Contact Sidebar & Interactive Buttons -->
+            <div class="contact-card">
+                <h3>Contact Details</h3>
+
+                <div class="contact-item">
+                    <div class="contact-label">Phone Number</div>
+                    <div class="contact-value">{{ company.contact_number }}</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-label">Email Address</div>
+                    <div class="contact-value">{{ company.contact_email }}</div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;">
+
+                <!-- Click-to-Call button (Triggers phone dialer on mobile devices) -->
+                <a href="tel:{{ company.contact_number }}" class="btn-action btn-call">
+                    📞 Call Now
+                </a>
+
+                <!-- Click-to-Email button -->
+                <a href="mailto:{{ company.contact_email }}" class="btn-action btn-email">
+                    ✉️ Send Email
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

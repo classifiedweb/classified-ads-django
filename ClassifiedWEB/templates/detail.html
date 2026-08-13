@@ -1,0 +1,12 @@
+<!-- detail.html -->
+<h1>{{ company.name }}</h1>
+<p>{{ company.description }}</p>
+
+<h3>Contact Info</h3>
+<p>Phone: {{ company.contact_number }}</p>
+<p>Email: {{ company.contact_email }}</p>
+
+<!-- The map will only show if a link was provided in the backend -->
+{% if company.map_location %}
+    <iframe src="{{ company.map_location }}"></iframe>
+{% endif %}

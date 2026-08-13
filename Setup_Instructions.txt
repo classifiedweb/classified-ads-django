@@ -1,0 +1,56 @@
+====================================================================
+  CLASSIFIED ADS WEBSITE - NEW PC / SERVER SETUP GUIDE
+====================================================================
+
+--- STEP 1: TRANSFER YOUR FILES ---
+Copy your entire project folder to the new PC/Server.
+(Note: You DO NOT need to copy any old virtual environments or __pycache__ folders).
+
+
+--- STEP 2: OPEN TERMINAL / COMMAND PROMPT ---
+Navigate into your project folder where `manage.py` is located:
+  cd path/to/your_project_folder
+
+
+--- STEP 3: INSTALL REQUIRED PYTHON PACKAGES ---
+Run these commands to install Django and Pillow (for image support):
+
+[On Windows]:
+  pip install django pillow
+
+[On Linux / Cloud Server]:
+  pip3 install django pillow
+
+
+--- STEP 4: PREPARE THE DATABASE ---
+If you copied your `db.sqlite3` file, your data is already there! 
+Run migrations to ensure all tables are correctly structured:
+
+  python manage.py makemigrations
+  python manage.py migrate
+
+
+--- STEP 5: CREATE AN ADMIN USER (IF USING A NEW DATABASE) ---
+If you didn't copy `db.sqlite3` and started with a fresh database, 
+create a new admin account:
+
+  python manage.py createsuperuser
+
+
+--- STEP 6: CONFIGURE SETTINGS FOR CLOUD / LOCAL NETWORK ---
+Open `core/settings.py` and verify:
+  1. ALLOWED_HOSTS = ['*']   <-- Allows access from any IP/Domain
+  2. MEDIA_URL = '/media/'
+  3. MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+--- STEP 7: RUN THE WEBSITE ---
+
+[For Testing on Local PC / Local Network]:
+  python manage.py runserver 0.0.0.0:8080
+
+  Access via browser:
+  - On same PC: http://127.0.0.1:8080/
+  - On phone/other PC: http://<YOUR_PC_IP>:8080/
+
+====================================================================
